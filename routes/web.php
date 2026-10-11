@@ -2,8 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\QuestionController;
-use App\Http\Controllers\admincontroller;
-use App\Http\Controllers\guestcontroller;
+use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Guest\GuestController;
 
 Route::post('question/store', [QuestionController::class, 'store'])
     ->name('question.store');
@@ -17,7 +17,7 @@ Route::get('/', function () {
 });
 
 // route admin
-Route::get('/admin',[admincontroller::class,'index']);
+Route::get('/admin',[AdminController::class,'index']);
 
 //route guest
-Route::get('/guest',[guestcontroller::class,'index']);
+Route::get('/guest',[GuestController::class,'index']);
