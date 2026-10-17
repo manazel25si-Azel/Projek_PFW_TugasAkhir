@@ -4,6 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Guest\GuestController;
+use App\Http\Controllers\Admin\KategoriController;
+use App\Http\Controllers\Admin\PelangganController;
+use App\Http\Controllers\Admin\ProdukController;
 
 Route::post('question/store', [QuestionController::class, 'store'])
     ->name('question.store');
@@ -17,7 +20,12 @@ Route::get('/', function () {
 });
 
 // route admin
-Route::get('/admin',[AdminController::class,'index']);
+Route::get('/admin',[AdminController::class,'index'])->name('admin.dashboard');
+
+// CRUD master data admin (Pertemuan 6)
+Route::resource('kategori', KategoriController::class)->except('show');
+Route::resource('pelanggan', PelangganController::class)->except('show');
+Route::resource('produk', ProdukController::class)->except('show');
 
 //route guest
 Route::get('/guest',[GuestController::class,'index']);
