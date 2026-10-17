@@ -27,6 +27,7 @@
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Gender</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Email</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Phone</h6></th>
+            <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Status</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Action</h6></th>
           </tr>
         </thead>
@@ -39,6 +40,9 @@
               <td>{{ $item->gender }}</td>
               <td>{{ $item->email }}</td>
               <td>{{ $item->phone }}</td>
+              <td>
+                <span class="badge rounded-3 fw-semibold {{ $item->status == 'Aktif' ? 'bg-success' : 'bg-danger' }}">{{ $item->status }}</span>
+              </td>
               <td>
                 <a href="{{ route('pelanggan.edit', $item->pelanggan_id) }}" class="btn btn-info btn-sm">
                   <i class="ti ti-edit me-1"></i> Edit
@@ -55,7 +59,7 @@
             </tr>
           @empty
             <tr>
-              <td colspan="7" class="text-center py-4">Belum ada data pelanggan.</td>
+              <td colspan="8" class="text-center py-4">Belum ada data pelanggan.</td>
             </tr>
           @endforelse
         </tbody>

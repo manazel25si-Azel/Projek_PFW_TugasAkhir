@@ -17,7 +17,9 @@ class KategoriController extends Controller
                 'max:100',
                 Rule::unique('kategori', 'nama_kategori')->ignore($id, 'kategori_id'),
             ],
+            'target'        => 'required|in:Pria,Wanita,Unisex',
             'deskripsi'     => 'nullable|max:1000',
+            'status' => 'required|in:Aktif,Nonaktif',
         ];
     }
 
@@ -27,13 +29,17 @@ class KategoriController extends Controller
             'nama_kategori.required' => 'Nama kategori wajib diisi.',
             'nama_kategori.max'      => 'Nama kategori maksimal 100 karakter.',
             'nama_kategori.unique'   => 'Nama kategori sudah ada.',
+            'target.required'        => 'Target kategori wajib dipilih.',
+            'target.in'              => 'Target hanya boleh Pria, Wanita, atau Unisex.',
             'deskripsi.max'          => 'Deskripsi maksimal 1000 karakter.',
+            'status.required' => 'Status wajib dipilih.',
+            'status.in' => 'Status hanya boleh Aktif atau Nonaktif.',
         ];
     }
 
     public function index()
     {
-        $data['dataKategori'] = Kategori::withCount('produk')->get();
+        $data['dataKategori'] = Kategori::all();
         return view('Admin.kategori.index', $data);
     }
 
@@ -48,7 +54,9 @@ class KategoriController extends Controller
         $request->validate($this->rules(), $this->messages());
 
         $data['nama_kategori'] = $request->nama_kategori;
+        $data['target']        = $request->target;
         $data['deskripsi']     = $request->deskripsi;
+        $data['status']        = $request->status;
 
         Kategori::create($data);
 
@@ -69,7 +77,9 @@ class KategoriController extends Controller
         $request->validate($this->rules($kategori_id), $this->messages());
 
         $kategori->nama_kategori = $request->nama_kategori;
+        $kategori->target        = $request->target;
         $kategori->deskripsi     = $request->deskripsi;
+        $kategori->status        = $request->status;
 
         $kategori->save();
 
@@ -79,12 +89,6 @@ class KategoriController extends Controller
     public function destroy(string $id)
     {
         $kategori = Kategori::findOrFail($id);
-
-        // Kategori yang masih dipakai produk tidak boleh dihapus (foreign key)
-        if ($kategori->produk()->exists()) {
-            return redirect()->route('kategori.index')
-                ->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh produk.');
-        }
 
         $kategori->delete();
 

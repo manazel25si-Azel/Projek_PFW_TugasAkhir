@@ -42,6 +42,14 @@
               class="form-control @error('deskripsi') is-invalid @enderror">{{ old('deskripsi', $dataKategori->deskripsi) }}</textarea>
             @error('deskripsi') <div class="invalid-feedback">{{ $message }}</div> @enderror
           </div>
+          <div class="mb-3">
+            <label for="status" class="form-label">Status</label>
+            <select id="status" name="status" class="form-select @error('status') is-invalid @enderror">
+              <option value="Aktif" {{ old('status', $dataKategori->status) == 'Aktif' ? 'selected' : '' }}>Aktif</option>
+              <option value="Nonaktif" {{ old('status', $dataKategori->status) == 'Nonaktif' ? 'selected' : '' }}>Nonaktif</option>
+            </select>
+            @error('status') <div class="invalid-feedback">{{ $message }}</div> @enderror
+          </div>
           <div>
             <button type="submit" class="btn btn-info">Simpan Perubahan</button>
             <a href="{{ route('kategori.index') }}" class="btn btn-outline-secondary ms-2">Batal</a>

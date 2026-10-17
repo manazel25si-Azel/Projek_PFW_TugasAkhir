@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Kategori;
 use App\Models\Produk;
 use Illuminate\Http\Request;
 
@@ -12,19 +11,17 @@ class ProdukController extends Controller
     private function rules(): array
     {
         return [
-            'kategori_id' => 'required|exists:kategori,kategori_id',
             'nama_produk' => 'required|max:150',
             'harga'       => 'required|numeric|min:0|max:9999999999',
             'stok'        => 'required|integer|min:0',
             'deskripsi'   => 'nullable|max:1000',
+            'status' => 'required|in:Aktif,Nonaktif',
         ];
     }
 
     private function messages(): array
     {
         return [
-            'kategori_id.required' => 'Kategori wajib dipilih.',
-            'kategori_id.exists'   => 'Kategori yang dipilih tidak valid.',
             'nama_produk.required' => 'Nama produk wajib diisi.',
             'nama_produk.max'      => 'Nama produk maksimal 150 karakter.',
             'harga.required'       => 'Harga wajib diisi.',
@@ -35,19 +32,20 @@ class ProdukController extends Controller
             'stok.integer'         => 'Stok harus berupa bilangan bulat.',
             'stok.min'             => 'Stok tidak boleh negatif.',
             'deskripsi.max'        => 'Deskripsi maksimal 1000 karakter.',
+            'status.required' => 'Status wajib dipilih.',
+            'status.in' => 'Status hanya boleh Aktif atau Nonaktif.',
         ];
     }
 
     public function index()
     {
-        $data['dataProduk'] = Produk::with('kategori')->get();
+        $data['dataProduk'] = Produk::all();
         return view('Admin.produk.index', $data);
     }
 
     public function create()
     {
-        $data['dataKategori'] = Kategori::orderBy('nama_kategori')->get();
-        return view('Admin.produk.create', $data);
+        return view('Admin.produk.create');
     }
 
     public function store(Request $request)
@@ -55,11 +53,11 @@ class ProdukController extends Controller
         //dd($request->all());
         $request->validate($this->rules(), $this->messages());
 
-        $data['kategori_id'] = $request->kategori_id;
         $data['nama_produk'] = $request->nama_produk;
         $data['harga']       = $request->harga;
         $data['stok']        = $request->stok;
         $data['deskripsi']   = $request->deskripsi;
+        $data['status']      = $request->status;
 
         Produk::create($data);
 
@@ -69,7 +67,6 @@ class ProdukController extends Controller
     public function edit(string $id)
     {
         $data['dataProduk']   = Produk::findOrFail($id);
-        $data['dataKategori'] = Kategori::orderBy('nama_kategori')->get();
         return view('Admin.produk.edit', $data);
     }
 
@@ -80,11 +77,11 @@ class ProdukController extends Controller
 
         $request->validate($this->rules(), $this->messages());
 
-        $produk->kategori_id = $request->kategori_id;
         $produk->nama_produk = $request->nama_produk;
         $produk->harga       = $request->harga;
         $produk->stok        = $request->stok;
         $produk->deskripsi   = $request->deskripsi;
+        $produk->status      = $request->status;
 
         $produk->save();
 

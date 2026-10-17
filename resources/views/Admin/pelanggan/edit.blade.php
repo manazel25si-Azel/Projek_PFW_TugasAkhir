@@ -65,6 +65,14 @@
               class="form-control @error('phone') is-invalid @enderror">
             @error('phone') <div class="invalid-feedback">{{ $message }}</div> @enderror
           </div>
+          <div class="mb-3">
+            <label for="status" class="form-label">Status</label>
+            <select id="status" name="status" class="form-select @error('status') is-invalid @enderror">
+              <option value="Aktif" {{ old('status', $dataPelanggan->status) == 'Aktif' ? 'selected' : '' }}>Aktif</option>
+              <option value="Nonaktif" {{ old('status', $dataPelanggan->status) == 'Nonaktif' ? 'selected' : '' }}>Nonaktif</option>
+            </select>
+            @error('status') <div class="invalid-feedback">{{ $message }}</div> @enderror
+          </div>
           <div>
             <button type="submit" class="btn btn-info">Simpan Perubahan</button>
             <a href="{{ route('pelanggan.index') }}" class="btn btn-outline-secondary ms-2">Batal</a>

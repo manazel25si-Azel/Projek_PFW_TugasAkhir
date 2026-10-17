@@ -23,9 +23,9 @@
           <tr>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">No</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Nama Produk</h6></th>
-            <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Kategori</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Harga</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Stok</h6></th>
+            <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Status</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Action</h6></th>
           </tr>
         </thead>
@@ -34,9 +34,11 @@
             <tr>
               <td>{{ $loop->iteration }}</td>
               <td>{{ $item->nama_produk }}</td>
-              <td><span class="badge bg-secondary rounded-3 fw-semibold">{{ $item->kategori->nama_kategori ?? '-' }}</span></td>
               <td>Rp {{ number_format($item->harga, 0, ',', '.') }}</td>
               <td>{{ $item->stok }}</td>
+              <td>
+                <span class="badge rounded-3 fw-semibold {{ $item->status == 'Aktif' ? 'bg-success' : 'bg-danger' }}">{{ $item->status }}</span>
+              </td>
               <td>
                 <a href="{{ route('produk.edit', $item->produk_id) }}" class="btn btn-info btn-sm">
                   <i class="ti ti-edit me-1"></i> Edit

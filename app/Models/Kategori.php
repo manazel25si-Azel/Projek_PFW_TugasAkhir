@@ -10,11 +10,8 @@ class Kategori extends Model
     protected $primaryKey = 'kategori_id';
     protected $fillable = [
         'nama_kategori',
+        'target',
+        'status',
         'deskripsi',
     ];
-
-    public function produk()
-    {
-        return $this->hasMany(Produk::class, 'kategori_id', 'kategori_id');
-    }
 }

@@ -25,7 +25,7 @@
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Nama Kategori</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Target</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Deskripsi</h6></th>
-            <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Jumlah Produk</h6></th>
+            <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Status</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Action</h6></th>
           </tr>
         </thead>
@@ -38,7 +38,9 @@
                 <span class="badge rounded-3 fw-semibold {{ $item->target == 'Pria' ? 'bg-info' : ($item->target == 'Wanita' ? 'bg-danger' : 'bg-success') }}">{{ $item->target }}</span>
               </td>
               <td>{{ \Illuminate\Support\Str::limit($item->deskripsi, 60) }}</td>
-              <td><span class="badge bg-primary rounded-3 fw-semibold">{{ $item->produk_count }}</span></td>
+              <td>
+                <span class="badge rounded-3 fw-semibold {{ $item->status == 'Aktif' ? 'bg-success' : 'bg-danger' }}">{{ $item->status }}</span>
+              </td>
               <td>
                 <a href="{{ route('kategori.edit', $item->kategori_id) }}" class="btn btn-info btn-sm">
                   <i class="ti ti-edit me-1"></i> Edit

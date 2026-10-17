@@ -15,12 +15,6 @@
       </a>
     </div>
 
-    @if ($dataKategori->isEmpty())
-      <div class="alert alert-warning">
-        Belum ada kategori. <a href="{{ route('kategori.create') }}" class="alert-link">Tambah kategori</a> terlebih dahulu sebelum membuat produk.
-      </div>
-    @endif
-
     <form action="{{ route('produk.store') }}" method="POST" novalidate>
       @csrf
       <div class="row">
@@ -30,18 +24,6 @@
             <input type="text" id="nama_produk" name="nama_produk" value="{{ old('nama_produk') }}"
               class="form-control @error('nama_produk') is-invalid @enderror">
             @error('nama_produk') <div class="invalid-feedback">{{ $message }}</div> @enderror
-          </div>
-          <div class="mb-3">
-            <label for="kategori_id" class="form-label">Kategori</label>
-            <select id="kategori_id" name="kategori_id" class="form-select @error('kategori_id') is-invalid @enderror">
-              <option value="">-- Pilih Kategori --</option>
-              @foreach ($dataKategori as $kategori)
-                <option value="{{ $kategori->kategori_id }}" {{ old('kategori_id') == $kategori->kategori_id ? 'selected' : '' }}>
-                  {{ $kategori->nama_kategori }}
-                </option>
-              @endforeach
-            </select>
-            @error('kategori_id') <div class="invalid-feedback">{{ $message }}</div> @enderror
           </div>
         </div>
 
@@ -66,6 +48,14 @@
             <textarea id="deskripsi" name="deskripsi" rows="4"
               class="form-control @error('deskripsi') is-invalid @enderror">{{ old('deskripsi') }}</textarea>
             @error('deskripsi') <div class="invalid-feedback">{{ $message }}</div> @enderror
+          </div>
+          <div class="mb-3">
+            <label for="status" class="form-label">Status</label>
+            <select id="status" name="status" class="form-select @error('status') is-invalid @enderror">
+              <option value="Aktif" {{ old('status', 'Aktif') == 'Aktif' ? 'selected' : '' }}>Aktif</option>
+              <option value="Nonaktif" {{ old('status', 'Aktif') == 'Nonaktif' ? 'selected' : '' }}>Nonaktif</option>
+            </select>
+            @error('status') <div class="invalid-feedback">{{ $message }}</div> @enderror
           </div>
           <div>
             <button type="submit" class="btn btn-primary">Simpan</button>

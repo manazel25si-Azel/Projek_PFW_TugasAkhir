@@ -27,6 +27,7 @@ class PelangganController extends Controller
                 Rule::unique('pelanggan', 'email')->ignore($id, 'pelanggan_id'),
             ],
             'phone'      => 'required|numeric|max_digits:20',
+            'status' => 'required|in:Aktif,Nonaktif',
         ];
     }
 
@@ -47,6 +48,8 @@ class PelangganController extends Controller
             'phone.required'      => 'Phone wajib diisi.',
             'phone.numeric'       => 'Phone harus berupa angka.',
             'phone.max_digits'    => 'Phone maksimal 20 digit.',
+            'status.required' => 'Status wajib dipilih.',
+            'status.in' => 'Status hanya boleh Aktif atau Nonaktif.',
         ];
     }
 
@@ -81,6 +84,7 @@ class PelangganController extends Controller
         $data['gender']     = $request->gender;
         $data['email']      = $request->email;
         $data['phone']      = $request->phone;
+        $data['status']     = $request->status;
 
         Pelanggan::create($data);
 
@@ -112,6 +116,7 @@ class PelangganController extends Controller
         $pelanggan->gender     = $request->gender;
         $pelanggan->email      = $request->email;
         $pelanggan->phone      = $request->phone;
+        $pelanggan->status     = $request->status;
 
         $pelanggan->save();
 
