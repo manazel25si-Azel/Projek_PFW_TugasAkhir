@@ -1,4 +1,4 @@
-@extends('Admin.layouts.master')
+@extends('layouts.admin.app')
 
 @section('title', 'Data Produk')
 

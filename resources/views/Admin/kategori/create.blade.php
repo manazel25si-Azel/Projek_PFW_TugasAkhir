@@ -1,4 +1,4 @@
-@extends('Admin.layouts.master')
+@extends('layouts.admin.app')
 
 @section('title', 'Tambah Kategori')
 
@@ -14,6 +14,8 @@
         <i class="ti ti-arrow-left me-1"></i> Kembali
       </a>
     </div>
+
+    @include('Admin.partials.alerts')
 
     <form action="{{ route('kategori.store') }}" method="POST" novalidate>
       @csrf
