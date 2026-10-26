@@ -3,6 +3,8 @@
 @section('title', 'Dashboard')
 
 @section('content')
+        @include('Admin.partials.alerts')
+
         <!--  Row 1 -->
         <div class="row">
           <div class="col-lg-8 d-flex align-items-strech">

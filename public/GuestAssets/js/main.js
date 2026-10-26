@@ -45,7 +45,7 @@
     
     // Smooth scrolling on the navbar links
     $(".nav-menu a, #mobile-nav a").on('click', function (event) {
-        if (this.hash !== "") {
+        if (this.hash !== "" && $(this.hash).length) {
             event.preventDefault();
             
             $('html, body').animate({
@@ -62,11 +62,13 @@
     
     // Navigation active state on scroll
     var elm = document.querySelector('.nav-menu');
-    var ms = new MenuSpy(elm,{
-        activeClass   : 'menu-active',
-        threshold     : 71,
-        enableLocationHash: false
-    });
+    if (elm && $('#feature').length) {
+        var ms = new MenuSpy(elm,{
+            activeClass   : 'menu-active',
+            threshold     : 71,
+            enableLocationHash: false
+        });
+    }
 
 
     // Testimonials carousel
