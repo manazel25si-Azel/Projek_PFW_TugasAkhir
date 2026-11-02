@@ -9,6 +9,8 @@ use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\PelangganController;
 use App\Http\Controllers\Admin\ProdukController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\UlasanController;
+use App\Http\Controllers\Admin\PromoController;
 
 Route::post('question/store', [QuestionController::class, 'store'])
     ->name('question.store');
@@ -25,6 +27,10 @@ Route::get('/admin',[AdminController::class,'index'])->name('admin.dashboard');
 Route::resource('kategori', KategoriController::class)->except('show');
 Route::resource('pelanggan', PelangganController::class)->except('show');
 Route::resource('produk', ProdukController::class)->except('show');
+
+// CRUD Eloquent & Query Builder
+Route::resource('ulasan', UlasanController::class)->except('show');   // Eloquent
+Route::resource('promo', PromoController::class)->except('show');     // Query Builder
 
 // CRUD User (Pertemuan 7)
 Route::resource('user', UserController::class)->except('show');
