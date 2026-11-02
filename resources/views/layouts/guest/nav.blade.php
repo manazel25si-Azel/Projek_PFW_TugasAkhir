@@ -17,6 +17,7 @@
         <li><a href="{{ $anchor('feature') }}">Features</a></li>
         <li><a href="{{ $anchor('process') }}">How Works</a></li>
         <li><a href="{{ $anchor('products') }}">Products</a></li>
+        <li><a href="{{ $anchor('promo') }}">Promo</a></li>
         <li><a href="{{ $anchor('testimonials') }}">Reviews</a></li>
         <li><a href="{{ $anchor('faqs') }}">FAQs</a></li>
         <li class="{{ request()->routeIs('login') ? 'menu-active' : '' }}"><a href="{{ route('login') }}">Login</a></li>

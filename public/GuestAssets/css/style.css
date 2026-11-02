@@ -853,3 +853,65 @@ body.mobile-nav-active #mobile-nav-toggle {
 #footer p a:hover {
     color: #ffffff;
 }
+
+
+/**********************************/
+/*********** Promo CSS ************/
+/**********************************/
+#promo {
+    position: relative;
+    padding: 90px 0;
+}
+
+#promo .promo-card {
+    position: relative;
+    width: 100%;
+    padding: 30px 20px;
+    margin-bottom: 30px;
+    text-align: center;
+    background: #f7f7f7;
+    border-radius: 5px;
+}
+
+#promo .promo-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    padding: 4px 10px;
+    color: #ffffff;
+    font-weight: 700;
+    background: #4F84C4;
+    border-radius: 20px;
+}
+
+#promo .promo-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #4F84C4;
+    margin: 20px 0 5px;
+}
+
+#promo .promo-card h4 {
+    font-size: 16px;
+    color: #757575;
+    margin-bottom: 15px;
+}
+
+#promo .promo-old {
+    margin: 0;
+    color: #999999;
+    text-decoration: line-through;
+}
+
+#promo .promo-price {
+    font-size: 24px;
+    font-weight: 700;
+    color: #030f27;
+    margin-bottom: 10px;
+}
+
+#testimonials .testimonial-stars {
+    color: #f5b301;
+    font-size: 18px;
+    margin-bottom: 10px;
+}

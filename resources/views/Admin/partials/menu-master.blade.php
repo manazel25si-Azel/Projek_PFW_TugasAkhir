@@ -26,3 +26,19 @@
     <span class="hide-menu">Produk</span>
   </a>
 </li>
+<li class="sidebar-item">
+  <a class="sidebar-link {{ request()->routeIs('ulasan.*') ? 'active' : '' }}" href="{{ route('ulasan.index') }}" aria-expanded="false">
+    <span>
+      <i class="ti ti-star"></i>
+    </span>
+    <span class="hide-menu">Ulasan</span>
+  </a>
+</li>
+<li class="sidebar-item">
+  <a class="sidebar-link {{ request()->routeIs('promo.*') ? 'active' : '' }}" href="{{ route('promo.index') }}" aria-expanded="false">
+    <span>
+      <i class="ti ti-discount-2"></i>
+    </span>
+    <span class="hide-menu">Promo</span>
+  </a>
+</li>
