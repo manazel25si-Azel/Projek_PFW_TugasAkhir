@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Pelanggan extends Model
 {
@@ -17,4 +18,10 @@ class Pelanggan extends Model
         'phone',
         'status',
     ];
+
+    // One to Many: satu pelanggan bisa menulis banyak ulasan
+    public function ulasan(): HasMany
+    {
+        return $this->hasMany(Ulasan::class, 'pelanggan_id', 'pelanggan_id');
+    }
 }
