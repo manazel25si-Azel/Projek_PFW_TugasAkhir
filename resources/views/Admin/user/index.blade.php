@@ -24,6 +24,7 @@
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">No</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Name</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Email</h6></th>
+            <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Role</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Action</h6></th>
           </tr>
         </thead>
@@ -34,9 +35,13 @@
               <td>{{ $item->name }}</td>
               <td>{{ $item->email }}</td>
               <td>
+                <span class="badge {{ $item->isAdmin() ? 'bg-primary' : 'bg-secondary' }}">{{ $item->role }}</span>
+              </td>
+              <td>
                 <a href="{{ route('user.edit', $item->id) }}" class="btn btn-info btn-sm">
                   <i class="ti ti-edit me-1"></i> Edit
                 </a>
+                @if ($item->id !== auth()->id())
                 <form action="{{ route('user.destroy', $item->id) }}" method="POST" style="display:inline"
                   onsubmit="return confirm('Yakin ingin menghapus data ini?')">
                   @csrf
@@ -45,11 +50,12 @@
                     <i class="ti ti-trash me-1"></i> Hapus
                   </button>
                 </form>
+                @endif
               </td>
             </tr>
           @empty
             <tr>
-              <td colspan="4" class="text-center py-4">Belum ada data user.</td>
+              <td colspan="5" class="text-center py-4">Belum ada data user.</td>
             </tr>
           @endforelse
         </tbody>

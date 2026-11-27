@@ -20,8 +20,28 @@
         <li><a href="{{ $anchor('promo') }}">Promo</a></li>
         <li><a href="{{ $anchor('testimonials') }}">Reviews</a></li>
         <li><a href="{{ $anchor('faqs') }}">FAQs</a></li>
-        <li class="{{ request()->routeIs('login') ? 'menu-active' : '' }}"><a href="{{ route('login') }}">Login</a></li>
-        <li class="{{ request()->routeIs('register') ? 'menu-active' : '' }}"><a href="{{ route('register') }}">Register</a></li>
+        @guest
+          <li class="{{ request()->routeIs('login') ? 'menu-active' : '' }}"><a href="{{ route('login') }}">Login</a></li>
+          <li class="{{ request()->routeIs('register') ? 'menu-active' : '' }}"><a href="{{ route('register') }}">Register</a></li>
+        @endguest
+        @auth
+          @if (Auth::user()->isAdmin())
+            <li><a href="{{ route('admin.dashboard') }}">Dashboard Admin</a></li>
+          @endif
+          <li>
+            <span style="color:#757575; font-size:16px;">
+              <i class="fa fa-user"></i> {{ Auth::user()->name }}
+              <span class="badge badge-primary" style="font-size:11px; vertical-align:middle;">{{ Auth::user()->role }}</span>
+            </span>
+          </li>
+          <li>
+            <form method="POST" action="{{ route('logout') }}" style="display:inline; margin:0;">
+              @csrf
+              <button type="submit"
+                style="background:none; border:0; padding:0 0 3px 0; color:#757575; font-size:16px; text-transform:uppercase; cursor:pointer; outline:none;">Logout</button>
+            </form>
+          </li>
+        @endauth
       </ul>
     </nav>
   </div>
