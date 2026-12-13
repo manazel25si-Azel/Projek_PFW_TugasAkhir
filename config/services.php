@@ -28,6 +28,18 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'google' => [
+        'client_id' => env('GOOGLE_CLIENT_ID'),
+        'client_secret' => env('GOOGLE_CLIENT_SECRET'),
+        'redirect' => env('GOOGLE_REDIRECT_URL'),
+
+       
+        // Mengatasi "cURL error 60/77" di Windows/Laragon jika php.ini tidak punya cacert.pem yang valid.
+        'guzzle' => is_file(storage_path('certs/cacert.pem'))
+            ? ['verify' => storage_path('certs/cacert.pem')]
+            : [],
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
