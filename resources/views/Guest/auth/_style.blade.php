@@ -6,4 +6,10 @@
   .auth-card label { font-weight: 600; color: #555; }
   .auth-card .btn-auth { background: #4F84C4; border-color: #4F84C4; color: #fff; padding: 10px 25px; }
   .auth-card .btn-auth:hover { background: #3b6ea8; border-color: #3b6ea8; }
+  .auth-divider { display: flex; align-items: center; text-align: center; color: #999; margin: 18px 0; font-size: 13px; }
+  .auth-divider::before, .auth-divider::after { content: ''; flex: 1; border-bottom: 1px solid #e3e6ea; }
+  .auth-divider span { padding: 0 10px; }
+  .auth-card .btn-google { background: #fff; border: 1px solid #dadce0; color: #3c4043; padding: 10px 25px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .auth-card .btn-google:hover { background: #f8f9fa; border-color: #c6c9cc; color: #202124; text-decoration: none; }
 </style>

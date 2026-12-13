@@ -3,8 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
+use App\Notifications\PromoBaru;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 
 /**
  * CRUD Promo - memakai QUERY BUILDER (DB::table), tanpa Model.
@@ -71,12 +74,45 @@ class PromoController extends Controller
         $validated = $request->validate($this->rules(), $this->messages());
 
         // Query Builder tidak mengisi timestamps otomatis
-        DB::table('promo')->insert($validated + [
+        $promoId = DB::table('promo')->insertGetId($validated + [
             'created_at' => now(),
             'updated_at' => now(),
-        ]);
+        ], 'promo_id');
 
-        return redirect()->route('promo.index')->with('success', 'Penambahan Data Berhasil!');
+        $pesan = 'Penambahan Data Berhasil!';
+
+        // KONDISI CUSTOM: promo baru berstatus Aktif -> email ke semua Pelanggan
+        if ($validated['status'] === 'Aktif') {
+            $pesan .= ' ' . $this->kirimEmailPromo($promoId);
+        }
+
+        return redirect()->route('promo.index')->with('success', $pesan);
+    }
+
+    /**
+     * Kirim email PromoBaru ke seluruh user ber-role Pelanggan.
+     */
+    private function kirimEmailPromo(int $promoId): string
+    {
+        $promo = DB::table('promo')
+            ->join('produk', 'promo.produk_id', '=', 'produk.produk_id')
+            ->select('promo.*', 'produk.nama_produk', 'produk.harga')
+            ->where('promo.promo_id', $promoId)
+            ->first();
+
+        $pelanggan = User::where('role', User::ROLE_PELANGGAN)->get();
+
+        if ($pelanggan->isEmpty()) {
+            return 'Belum ada Pelanggan untuk dikirimi email promo.';
+        }
+
+        try {
+            Notification::send($pelanggan, new PromoBaru($promo));
+            return 'Email promo dikirim ke ' . $pelanggan->count() . ' pelanggan.';
+        } catch (\Throwable $e) {
+            report($e);
+            return 'Namun email promo gagal dikirim (cek konfigurasi MAIL di .env).';
+        }
     }
 
     public function edit(string $id)
