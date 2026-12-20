@@ -22,6 +22,7 @@
         <thead class="text-dark fs-4">
           <tr>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">No</h6></th>
+            <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Foto</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Name</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Email</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Role</h6></th>
@@ -32,6 +33,10 @@
           @forelse ($dataUser as $item)
             <tr>
               <td>{{ $loop->iteration }}</td>
+              <td>
+                <img src="{{ $item->profile_picture_url }}" alt="Foto {{ $item->name }}" width="40" height="40"
+                  class="rounded-circle" style="object-fit:cover;">
+              </td>
               <td>{{ $item->name }}</td>
               <td>{{ $item->email }}</td>
               <td>
@@ -55,7 +60,7 @@
             </tr>
           @empty
             <tr>
-              <td colspan="5" class="text-center py-4">Belum ada data user.</td>
+              <td colspan="6" class="text-center py-4">Belum ada data user.</td>
             </tr>
           @endforelse
         </tbody>

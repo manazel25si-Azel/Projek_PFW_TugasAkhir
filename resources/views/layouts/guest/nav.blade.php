@@ -29,8 +29,12 @@
             <li><a href="{{ route('admin.dashboard') }}">Dashboard Admin</a></li>
           @endif
           <li>
+            <a href="{{ route('profile.edit') }}" title="Profil Saya" style="display:inline;">
+              <img src="{{ Auth::user()->profile_picture_url }}" alt="Foto profil" width="30" height="30"
+                style="border-radius:50%; object-fit:cover; vertical-align:middle;">
+              {{ Auth::user()->name }}
+            </a>
             <span style="color:#757575; font-size:16px;">
-              <i class="fa fa-user"></i> {{ Auth::user()->name }}
               <span class="badge badge-primary" style="font-size:11px; vertical-align:middle;">{{ Auth::user()->role }}</span>
             </span>
           </li>

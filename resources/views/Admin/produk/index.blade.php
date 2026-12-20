@@ -22,6 +22,7 @@
         <thead class="text-dark fs-4">
           <tr>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">No</h6></th>
+            <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Gambar</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Nama Produk</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Harga</h6></th>
             <th class="border-bottom-0"><h6 class="fw-semibold mb-0">Stok</h6></th>
@@ -33,6 +34,15 @@
           @forelse ($dataProduk as $item)
             <tr>
               <td>{{ $loop->iteration }}</td>
+              <td>
+                @if ($item->gambar->isNotEmpty())
+                  <img src="{{ $item->gambar->first()->url }}" alt="{{ $item->nama_produk }}" width="56" height="56"
+                    class="rounded border" style="object-fit:cover;">
+                  <div class="fs-2 text-muted">{{ $item->gambar_count }} gambar</div>
+                @else
+                  <span class="text-muted fs-2">Belum ada</span>
+                @endif
+              </td>
               <td>{{ $item->nama_produk }}</td>
               <td>Rp {{ number_format($item->harga, 0, ',', '.') }}</td>
               <td>{{ $item->stok }}</td>
@@ -55,7 +65,7 @@
             </tr>
           @empty
             <tr>
-              <td colspan="6" class="text-center py-4">Belum ada data produk.</td>
+              <td colspan="7" class="text-center py-4">Belum ada data produk.</td>
             </tr>
           @endforelse
         </tbody>
