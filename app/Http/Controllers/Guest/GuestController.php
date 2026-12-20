@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Guest;
 
 use App\Http\Controllers\Controller;
+use App\Models\Produk;
 use App\Models\Ulasan;
 use Illuminate\Support\Facades\DB;
 
@@ -45,6 +46,13 @@ class GuestController extends Controller
             ->limit(4)
             ->get();
 
-        return view('Guest.home', compact('ulasan', 'totalUlasan', 'rataRating', 'promo'));
+        // Produk aktif + semua gambarnya (Pertemuan 13 - multiple upload)
+        $produk = Produk::with('gambar')
+            ->where('status', 'Aktif')
+            ->latest()
+            ->take(8)
+            ->get();
+
+        return view('Guest.home', compact('ulasan', 'totalUlasan', 'rataRating', 'promo', 'produk'));
     }
 }

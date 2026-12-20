@@ -9,8 +9,9 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Storage;
 
-#[Fillable(['name', 'email', 'password', 'role'])]
+#[Fillable(['name', 'email', 'password', 'role', 'profile_picture'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -39,5 +40,20 @@ class User extends Authenticatable
     public function isAdmin(): bool
     {
         return $this->role === self::ROLE_ADMIN;
+    }
+
+    /**
+     * URL foto profil untuk tag <img>.
+     * Ada foto  -> /storage/profile_pictures/xxx.jpg
+     * Belum ada -> gambar default public/images/default-avatar.svg
+     */
+    public function getProfilePictureUrlAttribute(): string
+    {
+        if ($this->profile_picture && Storage::disk('public')->exists($this->profile_picture)) {
+            // asset() memakai alamat yang sedang dibuka browser, jadi tidak bergantung APP_URL
+            return asset('storage/' . $this->profile_picture);
+        }
+
+        return asset('images/default-avatar.svg');
     }
 }
