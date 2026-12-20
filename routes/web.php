@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\ProdukController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UlasanController;
 use App\Http\Controllers\Admin\PromoController;
+use App\Http\Controllers\ProfileController;
 
 /*
 |--------------------------------------------------------------------------
@@ -61,6 +62,18 @@ Route::post('/logout', [AuthController::class, 'logout'])
 
 /*
 |--------------------------------------------------------------------------
+| Profil - SINGLE FILE UPLOAD foto profil (Pertemuan 13)
+| Untuk semua user yang sudah login (Admin & Pelanggan)
+|--------------------------------------------------------------------------
+*/
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile/photo', [ProfileController::class, 'updatePhoto'])->name('profile.photo.update');
+    Route::delete('/profile/photo', [ProfileController::class, 'destroyPhoto'])->name('profile.photo.destroy');
+});
+
+/*
+|--------------------------------------------------------------------------
 | Authorization - area Admin (harus login DAN role = Admin)
 | Pelanggan yang mencoba masuk akan mendapat error 403.
 |--------------------------------------------------------------------------
@@ -72,6 +85,9 @@ Route::middleware(['auth', 'checkrole:Admin'])->group(function () {
     Route::resource('kategori', KategoriController::class)->except('show');
     Route::resource('pelanggan', PelangganController::class)->except('show');
     Route::resource('produk', ProdukController::class)->except('show');
+
+    // Hapus satu gambar produk - MULTIPLE FILE UPLOAD (Pertemuan 13)
+    Route::delete('produk-gambar/{gambar}', [ProdukController::class, 'destroyGambar'])->name('produk.gambar.destroy');
 
     // CRUD Eloquent & Query Builder
     Route::resource('ulasan', UlasanController::class)->except('show');   // Eloquent
